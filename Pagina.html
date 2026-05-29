@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalSync - Centro Integral</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE MARCA --- */
+        :root {
+            --brand-blue: #124D81;
+            --brand-green: #519935;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR RESPONSIVE --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brand-blue);
+            line-height: 1.1;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--brand-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--brand-blue);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--brand-green);
+            border-radius: 2px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--brand-blue);
+            user-select: none;
+        }
+
+        /* --- SISTEMA DE NAVEGACIÓN --- */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page.active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: pageLoadEffect 0.5s ease-in-out forwards;
+        }
+
+        @keyframes pageLoadEffect {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PÁGINA DE INICIO --- */
+        .hero-custom {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: radial-gradient(circle at 90% 10%, #e0f2fe 0%, rgba(255,255,255,0) 50%);
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text h1 span {
+            color: var(--brand-blue);
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn-cta {
+            background-color: var(--brand-blue);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(18, 77, 129, 0.2);
+        }
+
+        .btn-cta:hover {
+            background-color: #0d3b63;
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 30px;
+            color: var(--brand-green);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .hero-image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(18, 77, 129, 0.08);
+        }
+
+        /* --- PÁGINA: SERVICIOS --- */
+        .services-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-size: 16px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(18, 77, 129, 0.05);
+        }
+
+        .service-icon {
+            font-size: 30px;
+            margin-bottom: 20px;
+            background: #f0f7ff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: var(--brand-blue);
+        }
+
+        .service-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- PÁGINA: HORARIOS --- */
+        .schedule-section {
+            padding: 60px 0;
+        }
+
+        .schedule-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .schedule-table {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            flex: 1;
+            min-width: 320px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .day-badge {
+            background-color: var(--brand-blue);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .day-badge.closed {
+            background-color: #ef4444;
+        }
+
+        .time-info {
+            font-weight: 600;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        .schedule-text {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .schedule-text h2 {
+            color: var(--text-dark);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .schedule-text p {
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        /* --- PÁGINA: CONTACTO --- */
+        .contact-section {
+            padding: 60px 0;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .contact-box h2 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .form-group-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--brand-blue);
+        }
+
+        .btn-submit {
+            background-color: var(--brand-green);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #3f7827;
+        }
+
+        .btn-submit:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* --- RESPONSIVE MÓVIL --- */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 0; }
+            .menu-toggle { display: block; }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #ffffff;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                padding: 25px 20px;
+                gap: 20px;
+                border-top: 1px solid #f1f5f9;
+            }
+
+            .nav-links.mobile-open { display: flex; }
+            .nav-links a.active::after { display: none; }
+
+            .hero-custom {
+                flex-direction: column-reverse;
+                padding: 30px 0;
+                text-align: center;
+            }
+
+            .hero-text h1 { font-size: 30px; }
+            .hero-stats { justify-content: center; gap: 20px; }
+            .schedule-container { flex-direction: column; gap: 30px; }
+            .schedule-table { width: 100%; min-width: unset; padding: 20px; }
+            .schedule-row { flex-direction: column; gap: 8px; text-align: center; }
+            .form-group-row { flex-direction: column; gap: 0; }
+            .contact-box { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a class="logo" onclick="navigateTo('inicio')">
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 38 15 L 62 15 A 5 5 0 0 1 67 20 L 67 38 L 85 38 A 5 5 0 0 1 90 43 L 90 62 A 5 5 0 0 1 85 67 L 67 67 L 67 85 A 5 5 0 0 1 62 90 L 38 90 A 5 5 0 0 1 33 85 L 33 67 L 15 67 A 5 5 0 0 1 10 62 L 10 43 A 5 5 0 0 1 15 38 L 33 38 L 33 20 A 5 5 0 0 1 38 15 Z" fill="#124D81"/>
+                    <path d="M 10 52.5 L 30 52.5 L 35 40 L 42 68 L 48 45 L 52 57 L 55 52.5 L 90 52.5" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 52 55 C 52 55, 62 50, 75 55 C 88 60, 92 78, 92 78 C 92 78, 76 82, 65 72 C 57 64, 52 55, 52 55 Z" fill="#519935"/>
+                    <path d="M 54 57 C 64 62, 78 68, 90 76" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
+                <div class="logo-text-container">
+                    <span class="logo-title">VitalSync</span>
+                    <span class="logo-subtitle">Centro Integral</span>
+                </div>
+            </a>
+            
+            <div class="menu-toggle" onclick="toggleMobileMenu()">☰</div>
+            
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a id="nav-inicio" class="active" onclick="navigateTo('inicio')">Inicio</a></li>
+                    <li><a id="nav-servicios" onclick="navigateTo('servicios')">Servicios</a></li>
+                    <li><a id="nav-horarios" onclick="navigateTo('horarios')">Horarios</a></li>
+                    <li><a id="nav-contacto" onclick="navigateTo('contacto')">Contáctanos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="page-inicio" class="page active-page">
+        <section class="container hero-custom">
+            <div class="hero-text">
+                <h1>Tu salud, atendida de forma <span>integral</span>.</h1>
+                <p>En VitalSync Centro Integral, fusionamos la excelencia médica con terapias especializadas para cuidar de ti en cada etapa de tu vida. Descubre una atención clínica diseñada a la medida de tus necesidades familiares.</p>
+                <button class="btn-cta" onclick="navigateTo('contacto')">Agendar Consulta Informativa</button>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>+15k</h3>
+                        <p>Pacientes</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>99%</h3>
+                        <p>Efectividad</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Compromiso</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-box">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Médico VitalSync">
+            </div>
+        </section>
+    </main>
+
+    <main id="page-servicios" class="page">
+        <section class="container services-section">
+            <h2>Nuestros servicios médicos</h2>
+            <p class="section-subtitle">Soluciones de salud integrales dirigidas por un equipo multidisciplinario altamente calificado.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Fisioterapia y Rehabilitación</h3>
+                    <p>Recupera tu movilidad óptima y alivia lesiones crónicas con programas personalizados basados en técnicas modernas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h3>Consultas Nutricionales</h3>
+                    <p>Planes personalizados según tu metabolismo. Aprende a equilibrar tus hábitos alimenticios para potenciar tu vitalidad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Atención Psicológica</h3>
+                    <p>Un espacio clínico seguro para el manejo del estrés, ansiedad y fortalecimiento de tu bienestar emocional.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="page-horarios" class="page">
+        <section class="container schedule-section">
+            <div class="schedule-container">
+                <div class="schedule-table">
+                    <div class="schedule-row">
+                        <div class="day-badge">Lunes a Viernes</div>
+                        <div class="time-info">7:00 a.m. a 7:00 p.m.</div>
+                    </div>
+                    <div class="schedule-row">
+                        <div class="day-badge">Sábados</div>
+                        <div class="time-info">8:00 a.m. a 1:00 p.m.</div>
+                    </div>
+                    <div class="schedule-row">
+                        <div class="day-badge closed">Domingos y Feriados</div>
+                        <div class="time-info">CERRADO</div>
+                    </div>
+                </div>
+                <div class="schedule-text">
+                    <h2>Horarios de atención</h2>
+                    <p>Planifica tu visita médica dentro de nuestras jornadas extendidas. Garantizamos puntualidad rigurosa en cada cita asignada para respetar plenamente el valor de tu tiempo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="page-contacto" class="page">
+        <section class="container contact-section">
+            
+            <div class="contact-box" id="form-wrapper">
+                <h2>Contáctanos</h2>
+                <p>Escríbenos para recibir información detallada sobre costos, especialidades y asignación de turnos.</p>
+                
+                <form id="medical-form" action="https://formsubmit.co/ajax/mariopena1606@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" name="Nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input type="text" name="Apellido" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="Email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje o Consulta</label>
+                        <textarea name="Mensaje" rows="4" placeholder="¿En qué podemos ayudarte el día de hoy?..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submit-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>📍 Ubicación:</strong> Av. Principal # 150, Multiplaza Clínica Médica
+            </div>
+            <div>
+                <strong>📞 Soporte Integral:</strong> +47 (25) 485-8200
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CONTROL DE NAVEGACIÓN ENTRE PÁGINAS
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => link.classList.remove('active'));
+
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) {
+                targetPage.classList.add('active-page');
+            }
+
+            const targetLink = document.getElementById('nav-' + pageId);
+            if(targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            document.getElementById('nav-menu').classList.remove('mobile-open');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // CONTROL DEL MENÚ MÓVIL
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('mobile-open');
+        }
+
+        // ENVÍO DIRECTO Y SILENCIOSO MEDIANTE AJAX (NUNCA REDIRIGE)
+        document.getElementById('medical-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Detiene cualquier intento de recarga o redirección por defecto
+            
+            const form = this;
+            const btn = document.getElementById('submit-btn');
+            
+            btn.innerText = 'Enviando...';
+            btn.disabled = true;
+
+            // Empaquetar los datos en un formato JSON limpio (Requisito de FormSubmit Ajax)
+            const formData = new FormData(form);
+            const object = {};
+            formData.forEach((value, key) => object[key] = value);
+            const jsonBody = JSON.stringify(object);
+
+            // Envío asíncrono en segundo plano
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: jsonBody
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Éxito: Se le avisa al usuario mediante una alerta nativa y el formulario se limpia solo
+                alert('¡Mensaje enviado con éxito! Nos comunicaremos contigo pronto.');
+                form.reset(); 
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Tu mensaje fue procesado. Si es tu primera prueba, recuerda activar tu bandeja en el correo de validación que te envió FormSubmit.');
+            })
+            .finally(() => {
+                btn.innerText = 'Enviar Mensaje';
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
